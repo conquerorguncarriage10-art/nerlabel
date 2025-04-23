@@ -1,0 +1,199 @@
+body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+header {
+    background-color: #333;
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.5em;
+}
+
+.controls input[type="file"],
+.controls button {
+    padding: 8px;
+    margin-left: 5px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.controls button {
+    background-color: #5cb85c;
+    color: white;
+}
+
+.controls button:hover {
+    background-color: #4cae4c;
+}
+
+main {
+    display: flex;
+    flex-grow: 1;
+    overflow: hidden; /* Prevent main content from overflowing */
+}
+
+.viewer-container {
+    flex-grow: 1;
+    overflow-y: auto; /* Enable scrolling for the PDF viewer */
+    padding: 10px;
+    background-color: #fff;
+    position: relative; /* Needed for positioning annotation highlights */
+}
+
+#pdf-viewer {
+    /* PDF.js renders pages directly inside this div */
+}
+
+.sidebar {
+    width: 300px;
+    background-color: #e9e9e9;
+    padding: 10px;
+    overflow-y: auto; /* Enable scrolling for the sidebar */
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    margin-top: 0;
+    font-size: 1.2em;
+}
+
+#label-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.label-button {
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+    color: #333;
+    /* Background color set by JS */
+}
+
+.label-button.selected {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+#add-label-form {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+#add-label-form input[type="text"] {
+    flex-grow: 1;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+#add-label-form input[type="color"] {
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#add-label-form button {
+    padding: 5px 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#add-label-form button:hover {
+    background-color: #0056b3;
+}
+
+
+#annotation-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1; /* Allow list to take available space */
+}
+
+#annotation-list li {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    margin-bottom: 5px;
+    padding: 8px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    word-break: break-word; /* Prevent long words from overflowing */
+}
+
+#export-button {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #f0ad4e;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#export-button:hover {
+    background-color: #ec971f;
+}
+
+/* Styles for Annotation Highlights */
+.annotation-highlight {
+    position: absolute;
+    /* Background color and opacity set by JS */
+    pointer-events: none; /* Allow clicks to pass through to the text layer */
+    z-index: 1; /* Ensure highlights are above the canvas but below the text layer */
+}
+
+/* Styles for the custom context menu */
+.context-menu {
+    display: none; /* Hidden by default */
+    position: absolute;
+    z-index: 1000; /* Ensure it's on top */
+    background-color: #fff;
+    border: 1px solid #ccc;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    padding: 5px 0;
+}
+
+.context-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.context-menu ul li {
+    padding: 8px 15px;
+    cursor: pointer;
+    font-size: 0.9em;
+}
+
+.context-menu ul li:hover {
+    background-color: #f2f2f2;
+}

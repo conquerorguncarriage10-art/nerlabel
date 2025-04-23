@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NER Labeling Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.11.338/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.11.338/pdf.worker.min.js"></script>
+    <style>
+        /* Basic styling for PDF.js viewer */
+        #pdf-viewer canvas {
+            display: block;
+            margin: 10px auto; /* Center pages */
+            border: 1px solid black; /* Visualize page boundaries */
+        }
+        .textLayer { /* Style for the selectable text layer */
+            position: absolute;
+            left: 0;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            overflow: hidden;
+            opacity: 0.2; /* Make text layer visible for debugging */
+            line-height: 1.0;
+        }
+        .textLayer > span {
+            color: transparent;
+            position: absolute;
+            white-space: pre;
+            cursor: text;
+            transform-origin: 0% 0%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>NER Labeling Tool</h1>
+            <div class="controls">
+                <input type="file" id="file-input" accept=".pdf">
+                <button id="load-pdf-button">Load PDF</button>
+            </div>
+        </header>
+
+        <main>
+            <div class="viewer-container" id="viewerContainer"> <!-- Added ID for easier selection -->
+                <div id="pdf-viewer">
+                    <!-- PDF pages (canvas elements) will be rendered here by PDF.js -->
+                </div>
+            </div>
+            <div class="sidebar">
+                <h2>Labels</h2>
+                <div id="label-list">
+                    <!-- Labels will be added dynamically here -->
+                    <button class="label-button" data-label="PERSON" style="background-color: #ffccaa;">PERSON</button>
+                    <button class="label-button" data-label="ORG" style="background-color: #aaccff;">ORG</button>
+                    <button class="label-button" data-label="LOC" style="background-color: #ccffaa;">LOC</button>
+                    <!-- Add more predefined labels or an input to add new ones -->
+                </div>
+                <hr>
+                <!-- Section for adding new labels -->
+                <h2>Add New Label</h2>
+                <div id="add-label-form">
+                    <input type="text" id="new-label-name" placeholder="Label Name" required>
+                    <input type="color" id="new-label-color" value="#ffff00"> <!-- Default color -->
+                    <button id="add-label-button">Add Label</button>
+                </div>
+                <hr>
+                <h2>Annotations</h2>
+                <ul id="annotation-list">
+                    <!-- Annotations will be listed here -->
+                </ul>
+                <button id="export-button">Export Annotations</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Custom Context Menu for Labels -->
+    <div id="label-context-menu" class="context-menu">
+        <ul>
+            <li data-action="delete">Delete Label</li>
+            <li data-action="rename">Rename Label</li>
+        </ul>
+    </div>
+
+    <!-- Custom Context Menu for Annotations -->
+    <div id="annotation-context-menu" class="context-menu">
+        <ul>
+            <li data-action="remove">Remove Annotation</li>
+            <li data-action="change-label">Change Label</li>
+        </ul>
+    </div>
+
+    <!-- We will add JavaScript logic here -->
+    <script src="script.js"></script>
+</body>
+</html>
