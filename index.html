@@ -8,6 +8,10 @@
     <!-- PDF.js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.11.338/pdf.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.11.338/pdf.worker.min.js"></script>
+    <!-- FontKit for PDF-lib -->
+    <script src="https://unpkg.com/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
+    <!-- PDF-lib with font support -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
     <style>
         /* Basic styling for PDF.js viewer */
         #pdf-viewer canvas {
@@ -41,6 +45,9 @@
             <div class="controls">
                 <input type="file" id="file-input" accept=".pdf">
                 <button id="load-pdf-button">Load PDF</button>
+                <input type="file" id="import-json-input" accept=".json" style="margin-left:10px;">
+                <button id="import-json-button">Import Annotations (JSON)</button>
+                <button id="add-image-button">Add Image</button>
             </div>
         </header>
 
@@ -49,10 +56,17 @@
                 <div id="pdf-viewer">
                     <!-- PDF pages (canvas elements) will be rendered here by PDF.js -->
                 </div>
+                <!-- Overlay SVG for cross-page relation arrows -->
+                <svg id="relation-arrow-overlay" style="position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; z-index:30;"></svg>
             </div>
             <div class="sidebar">
-                <h2>Labels</h2>
-                <div id="label-list">
+                <div class="sidebar-tabs" style="display:flex;gap:8px;margin-bottom:8px;">
+                    <button id="tab-anno-btn" class="sidebar-tab-btn sidebar-tab-btn-active" type="button">Annotation/Label</button>
+                    <button id="tab-export-btn" class="sidebar-tab-btn" type="button">Export</button>
+                </div>
+                <div id="sidebar-anno-content">
+                    <h2>Labels</h2>
+                    <div id="label-list">
                     <!-- Labels will be added dynamically here -->
                     <button class="label-button" data-label="PERSON" style="background-color: #ffccaa;">PERSON</button>
                     <button class="label-button" data-label="ORG" style="background-color: #aaccff;">ORG</button>
@@ -68,12 +82,25 @@
                     <button id="add-label-button">Add Label</button>
                 </div>
                 <hr>
+                <h2>Add New Relation</h2>
+                <div id="add-relation-form">
+                    <input type="text" id="new-relation-name" placeholder="Relation Name" required>
+                    <input type="color" id="new-relation-color" value="#ffff00">
+                    <button id="add-relation-button">Add relation</button>
+                </div>
+                <hr>
                 <h2>Annotations</h2>
                 <ul id="annotation-list">
                     <!-- Annotations will be listed here -->
                 </ul>
-                <button id="export-button">Export Annotations</button>
+                <div id="relation-box"><h2>Relation</h2><ul id="relation-list"></ul></div>
+                </div>
+                <div id="sidebar-export-content" style="display:none;text-align:center;margin-top:32px;">
+                    <button id="export-button" style="width:90%;font-size:1.1em;">Export Annotations</button>
+                    <button id="export-pdf-anno-button" style="width:90%;font-size:1.1em;margin-top:10px;">Export PDF (annotations)</button>
+                </div>
             </div>
+
         </main>
     </div>
 
@@ -94,6 +121,8 @@
     </div>
 
     <!-- We will add JavaScript logic here -->
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib/dist/pdf-lib.min.js"></script>
     <script src="script.js"></script>
+    <script src="global-coord-overlay.js"></script>
 </body>
 </html>

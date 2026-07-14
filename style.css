@@ -138,6 +138,14 @@ main {
     flex-grow: 1; /* Allow list to take available space */
 }
 
+.draggable-image {
+    z-index: 1000;
+    position: absolute;
+    pointer-events: auto;
+    max-width: 300px; /* Limit maximum image width */
+    max-height: 300px; /* Limit maximum image height */
+}
+
 #annotation-list li {
     background-color: #fff;
     border: 1px solid #ddd;
@@ -163,6 +171,24 @@ main {
 }
 
 /* Styles for Annotation Highlights */
+
+.annotation-control-point {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #007bff;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 2px #0006;
+    z-index: 20;
+    cursor: pointer;
+    transition: box-shadow 0.15s, background 0.15s;
+}
+.annotation-control-point:hover, .annotation-control-point.active {
+    background: #0056b3;
+    box-shadow: 0 0 8px #007bff88;
+    border-color: #ff9800;
+}
 .annotation-highlight {
     position: absolute;
     /* Background color and opacity set by JS */

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Công Cụ Nhãn NER</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="upload-section">
+            <h2>Giải Mã Ảnh Base64</h2>
+            <p>Tải lên tệp JSON chứa ảnh base64 để giải mã và hiển thị</p>
+            <input type="file" id="jsonFileInput" accept=".json">
+        </div>
+        <div id="dataContainer" class="data-container"></div>
+        <svg id="connectionSvg" class="connection-svg"></svg>
+    </div>
+    <script src="decoder.js"></script>
+</body>
+</html>

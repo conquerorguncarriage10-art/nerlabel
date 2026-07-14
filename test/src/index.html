@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Editor</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.11.338/pdf.min.js"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>PDF Editor</h1>
+        
+        <div class="upload-section">
+            <input type="file" id="pdfUpload" accept=".pdf" />
+            <button id="addImageBtn">Add Image</button>
+            <input type="file" id="imageUpload" accept="image/jpeg,image/png" style="display:none;" />
+        </div>
+
+        <div class="editor-workspace">
+            <div id="pdf-container">
+                <canvas id="pdf-render"></canvas>
+            </div>
+            <div id="image-overlay"></div>
+        </div>
+
+        <div class="controls">
+            <button id="saveButton">Lưu PDF</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
